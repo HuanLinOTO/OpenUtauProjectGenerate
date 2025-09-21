@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenUtau 工程文件生成器</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-music"></i> OpenUtau 工程文件生成器</h1>
+            <p class="subtitle">使用 AI 技术自动生成 OpenUtau 项目文件</p>
+        </header>
+
+        <div class="form-container">
+            <form id="generateForm">
+                <div class="form-group">
+                    <label for="projectName">
+                        <i class="fas fa-folder"></i> 项目名称
+                    </label>
+                    <input type="text" id="projectName" name="projectName" placeholder="输入项目名称" value="AI生成的歌曲">
+                </div>
+
+                <div class="form-group">
+                    <label for="lyrics">
+                        <i class="fas fa-pen"></i> 歌词内容 <span class="required">*</span>
+                    </label>
+                    <textarea id="lyrics" name="lyrics" rows="8" placeholder="请输入要演唱的歌词...">什么声响 回头却是空荡
+夜色茫茫 叫人心慌慌
+闭眼睁眼 我已端坐轿上
+见繁华街巷
+我分不清 是幻梦
+或身在局中
+狐人倒酒 饮几盅
+一身轻松
+这天地轻 我为重
+抬手是星空</textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="style">
+                        <i class="fas fa-palette"></i> 演唱风格
+                    </label>
+                    <select id="style" name="style">
+                        <option value="快速演唱，节奏明快，情绪轻松愉快，活泼可爱，变化丰富">快速活泼 - 节奏明快，情绪轻松愉快</option>
+                        <option value="慢速抒情，深情婉转，情感丰富">慢速抒情 - 深情婉转，情感丰富</option>
+                        <option value="中速稳定，均匀节奏，平稳演唱">中速稳定 - 均匀节奏，平稳演唱</option>
+                        <option value="动感流行，现代节拍，时尚动听">动感流行 - 现代节拍，时尚动听</option>
+                        <option value="传统民谣，古典韵味，优雅含蓄">传统民谣 - 古典韵味，优雅含蓄</option>
+                        <option value="自定义">自定义...</option>
+                    </select>
+                </div>
+
+                <div class="form-group" id="customStyleGroup" style="display: none;">
+                    <label for="customStyle">
+                        <i class="fas fa-edit"></i> 自定义风格描述
+                    </label>
+                    <input type="text" id="customStyle" name="customStyle" placeholder="详细描述您想要的演唱风格...">
+                </div>
+
+                <div class="button-group">
+                    <button type="submit" id="generateBtn" class="btn btn-primary">
+                        <i class="fas fa-wand-magic-sparkles"></i>
+                        <span class="btn-text">生成工程文件</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <div class="result-container" id="resultContainer" style="display: none;">
+            <div class="result-header">
+                <h3><i class="fas fa-check-circle"></i> 生成成功！</h3>
+            </div>
+
+            <div class="result-content">
+                <div class="project-info" id="projectInfo">
+                    <!-- 项目信息将通过JavaScript填充 -->
+                </div>
+
+                <div class="button-group">
+                    <button id="downloadBtn" class="btn btn-success">
+                        <i class="fas fa-download"></i> 下载 USTX 文件
+                    </button>
+                    <button id="previewBtn" class="btn btn-secondary">
+                        <i class="fas fa-eye"></i> 预览 YAML 内容
+                    </button>
+                    <button id="generateNewBtn" class="btn btn-outline">
+                        <i class="fas fa-plus"></i> 生成新项目
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="preview-modal" id="previewModal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3><i class="fas fa-code"></i> YAML 预览</h3>
+                    <button id="closeModal" class="close-btn">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <pre id="yamlPreview"></pre>
+                </div>
+                <div class="modal-footer">
+                    <button id="copyYamlBtn" class="btn btn-secondary">
+                        <i class="fas fa-copy"></i> 复制到剪贴板
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="loading" id="loading" style="display: none;">
+            <div class="loading-content">
+                <div class="spinner"></div>
+                <p>AI 正在生成旋律，请稍候...</p>
+                <small>这可能需要几秒钟时间</small>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>
+                <i class="fas fa-heart"></i>
+                基于 <a href="https://github.com/stakira/OpenUtau" target="_blank">OpenUtau</a>
+                和 <a href="https://ai.google.dev/" target="_blank">Gemini AI</a> 技术构建
+            </p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+
+</html>
